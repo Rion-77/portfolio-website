@@ -146,9 +146,19 @@
 <section class="portfolio-section" id="portfolio">
   <div class="container-max">
     <h2 class="section-heading"><span class="idx">03.</span> Featured Projects</h2>
+    <div class="project-filters" role="group" aria-label="Filter projects">
+      <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true">All</button>
+      <button class="project-filter" type="button" data-project-filter="laravel" aria-pressed="false">Laravel</button>
+      <button class="project-filter" type="button" data-project-filter="nextjs" aria-pressed="false">Next.js</button>
+      <button class="project-filter" type="button" data-project-filter="wordpress" aria-pressed="false">WordPress</button>
+      <button class="project-filter" type="button" data-project-filter="php" aria-pressed="false">PHP</button>
+      <button class="project-filter" type="button" data-project-filter="react" aria-pressed="false">React</button>
+      <button class="project-filter" type="button" data-project-filter="vue" aria-pressed="false">Vue</button>
+    </div>
+    <p class="visually-hidden" id="project-filter-status" role="status" aria-live="polite">Showing all 8 projects.</p>
 
     <!-- Project NextJs -->
-    <div class="project image-left">
+    <div class="project" data-project-filters="nextjs laravel">
       <div class="project-content reveal">
         <p class="project-tag">Ecommerce Platform</p>
         <h3 class="project-title"><a href="https://nextjs-ecommerce.shahedrion.top/" target="_blank">NextJS Ecommerce Frontend</a></h3>
@@ -164,7 +174,7 @@
     </div>
 
     <!-- Project Laravel Ecommerce -->
-    <div class="project image-right">
+    <div class="project" data-project-filters="laravel php">
       <div class="project-content reveal">
         <p class="project-tag">Ecommerce Platform</p>
         <h3 class="project-title"><a href="https://laravel-ecommerce.shahedrion.top/" target="_blank">Laravel Multivendor Ecommerce</a></h3>
@@ -198,7 +208,7 @@
     </div> -->
 
     <!-- Project Eduhub -->
-    <div class="project image-left">
+    <div class="project" data-project-filters="php">
       <div class="project-content reveal">
         <p class="project-tag">Quiz Platform</p>
         <h3 class="project-title"><a href="https://eduhub.shahedrion.top/courses.php" target="_blank">Eduhub</a></h3>
@@ -214,7 +224,7 @@
     </div>
 
      <!-- Project Platter -->
-    <div class="project image-right">
+    <div class="project" data-project-filters="wordpress">
       <div class="project-content reveal">
         <p class="project-tag">Restaurant Management</p>
         <h3 class="project-title"><a href="https://platter-wordpress-theme.shahedrion.top" target="_blank">Platter</a></h3>
@@ -230,7 +240,7 @@
     </div>
 
     <!-- Project School Management -->
-    <div class="project image-left">
+    <div class="project" data-project-filters="react php">
       <div class="project-content reveal">
         <p class="project-tag">Management Platform</p>
         <h3 class="project-title"><a href="https://react-school-management.shahedrion.top" target="_blank">School Management</a></h3>
@@ -246,7 +256,7 @@
     </div>
 
     <!-- Vue Project -->
-    <div class="project image-right">
+    <div class="project" data-project-filters="vue laravel">
       <div class="project-content reveal">
         <p class="project-tag">Ecommerce</p>
         <h3 class="project-title"><a href="https://vue-ecommerce.shahedrion.top/" target="_blank">Vue Ecommerce</a></h3>
@@ -262,7 +272,7 @@
     </div>
 
     <!-- Bax Imaging -->
-    <div class="project image-left">
+    <div class="project" data-project-filters="wordpress">
       <div class="project-content reveal">
         <p class="project-tag">Frame Gallery</p>
         <h3 class="project-title"><a href="https://baximaging.co.uk/" target="_blank">Bax Imaging</a></h3>
@@ -279,7 +289,7 @@
 
 
     <!-- Carers Academy -->
-    <div class="project image-right">
+    <div class="project" data-project-filters="wordpress">
       <div class="project-content reveal">
         <p class="project-tag">Educational Portal</p>
         <h3 class="project-title"><a href="https://carersacademy.co.uk/" target="_blank">Carers Academy</a></h3>

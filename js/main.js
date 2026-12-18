@@ -46,3 +46,56 @@
       }
     });
   });
+
+  // Filter portfolio projects by their data-project-filters values
+  (function () {
+    const filterGroup = document.querySelector('.project-filters');
+    if (!filterGroup) return;
+
+    const filterButtons = filterGroup.querySelectorAll('[data-project-filter]');
+    const projects = document.querySelectorAll('#portfolio .project[data-project-filters]');
+    const status = document.getElementById('project-filter-status');
+
+    function updateProjectLayout() {
+      let visibleIndex = 0;
+
+      projects.forEach((project) => {
+        if (project.hidden) {
+          project.classList.remove('image-left', 'image-right');
+          return;
+        }
+
+        project.classList.toggle('image-left', visibleIndex % 2 === 0);
+        project.classList.toggle('image-right', visibleIndex % 2 === 1);
+        visibleIndex += 1;
+      });
+    }
+
+    updateProjectLayout();
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.projectFilter;
+        let visibleCount = 0;
+        let lastVisibleProject = null;
+
+        filterButtons.forEach((filterButton) => {
+          filterButton.setAttribute('aria-pressed', String(filterButton === button));
+        });
+
+        projects.forEach((project) => {
+          const matches = filter === 'all' || project.dataset.projectFilters.split(/\s+/).includes(filter);
+          project.hidden = !matches;
+          project.classList.remove('is-last-visible');
+          if (matches) {
+            visibleCount += 1;
+            lastVisibleProject = project;
+          }
+        });
+
+        updateProjectLayout();
+        if (lastVisibleProject) lastVisibleProject.classList.add('is-last-visible');
+        status.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}.`;
+      });
+    });
+  })();
